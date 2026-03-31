@@ -134,7 +134,7 @@ namespace final{
         return dynamic_cast<const Protector*>(target) ? 2 : 1;
     }
 
-    void Fighter::launch_attack(Base *target) {
+    inline void Fighter::launch_attack(Base *target) {
         if (!alive || !target || !target->alive) return;
         int mult = restraint_multiplier(this, target);
         int dmg_to_target = attack * mult;
@@ -168,7 +168,7 @@ namespace final{
         }
     }
 
-    void Protector::launch_attack(Base *target) {
+    inline void Protector::launch_attack(Base *target) {
         if (!alive || !target || !target->alive) return;
         int mult = restraint_multiplier(this, target);
         int dmg_to_target = attack * mult;
@@ -199,7 +199,7 @@ namespace final{
         }
     }
 
-    void Caster::launch_attack(Base *target) {
+    inline void Caster::launch_attack(Base *target) {
         if (!alive || !target || !target->alive) return;
         int mult = restraint_multiplier(this, target);
         int dmg_to_target = attack * mult;
@@ -226,7 +226,5 @@ namespace final{
         }
     }
 
-    // define static member
-    int Base::aliveNumber = 0;
 }
 #endif //ROLE_HPP
